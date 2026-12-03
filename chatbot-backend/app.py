@@ -2463,7 +2463,7 @@ def chat():
         - Use bullet points only when listing multiple items.
         - Keep bullet points short and properly organized.
         - Use clear paragraph spacing.
-        - Avoid excessively long paragraphs.
+        - Avoid excessively long paragraphs...
         - Make technical explanations easy to read.
         - Do not repeat information unnecessarily.
         - Keep responses visually clean and professional.

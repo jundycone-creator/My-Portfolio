@@ -4627,7 +4627,7 @@ a {
 @media (max-width: 600px) {
     .back-to-top {
         right: 15px;
-        bottom: 90px;
+        bottom: 150px;
         padding: 7px 9px;
     }
 }

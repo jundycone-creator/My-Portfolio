@@ -1010,9 +1010,10 @@
 
             
         </style>
+    <link rel="stylesheet" href="admin-glass.css">
     </head>
 
-    <body>
+    <body class="ag">
 
     <div class="container">
 
@@ -2730,15 +2731,7 @@
                     );
 
                     return `
-                        <div class="conversation-message ${role}">
-
-                            ${escapeHTML(message.content)}
-
-                            <span class="conversation-message-time">
-                                ${escapeHTML(timestamp)}
-                            </span>
-
-                        </div>
+                        <div class="conversation-message ${role}"><div class="message-content">${escapeHTML(message.content)}</div><span class="conversation-message-time">${escapeHTML(timestamp)}</span></div>
                     `;
 
                 }).join("");
@@ -3046,5 +3039,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 </script>
 
+<script src="admin-motion.js" defer></script>
 </body>
 </html>

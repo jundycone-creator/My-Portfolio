@@ -1,0 +1,373 @@
+/* =========================================================
+   JUNDY AI ADMIN - glass + 3D layer (black, red, electric cyan)
+   Loaded AFTER the page's own <style>. Scoped to <body class="ag">.
+   Red = brand / danger.  Cyan = data / interactive.
+========================================================= */
+
+.ag {
+    --signal: #22d3ee;
+    --signal-soft: #67e8f9;
+    --signal-glow: rgba(34, 211, 238, 0.45);
+    --copper: 184, 115, 51;
+    --glass-line: rgba(255, 255, 255, 0.14);
+
+    background:
+        radial-gradient(60% 45% at 85% 0%, rgba(255, 57, 69, 0.16), transparent 70%),
+        radial-gradient(50% 50% at 0% 100%, rgba(120, 0, 16, 0.3), transparent 70%),
+        linear-gradient(135deg, #050505 0%, #000 45%, #150204 100%);
+    background-attachment: fixed;
+}
+
+@keyframes ag-drift {
+    0%, 100% { translate: 0 0; scale: 1; }
+    50% { translate: 36px -46px; scale: 1.08; }
+}
+
+@keyframes ag-trace {
+    from { background-position: 150% 0; }
+    to { background-position: -100% 0; }
+}
+
+@keyframes ag-led { 50% { opacity: 0.25; } }
+
+@keyframes ag-rise { from { opacity: 0; translate: 0 22px; } }
+
+@keyframes ag-in {
+    from { opacity: 0; transform: perspective(1000px) rotateX(6deg) translateY(24px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ---------- Ambient background ---------- */
+
+.ag::before,
+.ag::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ag::before {
+    top: -140px;
+    right: -120px;
+    width: 440px;
+    height: 440px;
+    opacity: 0.24;
+    background: radial-gradient(circle at 30% 28%, #ff5a64, #a8000b 55%, #1a0206);
+    animation: ag-drift 20s ease-in-out infinite;
+}
+
+.ag::after {
+    bottom: -160px;
+    left: -140px;
+    width: 380px;
+    height: 380px;
+    opacity: 0.16;
+    background: radial-gradient(circle at 35% 30%, #ff8a5c, #7a0010 55%, #1a0206);
+    animation: ag-drift 26s ease-in-out infinite reverse;
+}
+
+#agCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ---------- Header ---------- */
+
+.ag .brand-name span {
+    color: var(--red-bright);
+    text-shadow: 0 0 18px rgba(255, 59, 67, 0.55);
+}
+
+.ag .brand-caption {
+    color: var(--signal-soft);
+    font-family: monospace;
+    letter-spacing: 3px;
+}
+
+.ag .dashboard-live-clock {
+    color: var(--signal-soft);
+    font-family: monospace;
+}
+
+/* ---------- Glass panels with a data pulse along the top edge ---------- */
+
+.ag :is(.panel, .section-panel, .topbar) {
+    position: relative;
+    border-color: var(--glass-line);
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+        rgba(12, 8, 10, 0.62);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+    backdrop-filter: blur(10px) saturate(150%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ag .topbar { border-color: rgba(255, 59, 67, 0.28); }
+
+.ag :is(.panel, .section-panel, .topbar)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18px;
+    right: 18px;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 0, var(--signal) 20%, transparent 40%);
+    background-size: 250% 100%;
+    opacity: 0.85;
+    animation: ag-trace 3.2s linear infinite;
+}
+
+.ag .topbar::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: var(--signal);
+    box-shadow: 0 0 10px var(--signal-glow);
+    animation: ag-led 2.4s ease-in-out infinite;
+}
+
+/* Login card tilts toward the pointer */
+.ag #loginPanel {
+    --rx: 0deg;
+    --ry: 0deg;
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.2s ease-out;
+    animation: ag-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------- Fields and glass buttons ---------- */
+
+.ag input {
+    border-color: var(--glass-line);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.ag input:focus {
+    border-color: var(--signal);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+}
+
+.ag .primary {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.5), rgba(8, 145, 178, 0.78));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(8, 145, 178, 0.35);
+}
+
+.ag .primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+    translate: -120% 0;
+    transition: translate 0.65s ease;
+}
+
+.ag .primary:hover::after { translate: 120% 0; }
+
+.ag .secondary {
+    border-color: var(--glass-line);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ag .secondary:hover {
+    border-color: rgba(34, 211, 238, 0.5);
+    background: rgba(34, 211, 238, 0.12);
+}
+
+/* ---------- Tabs and section transitions ---------- */
+
+.ag .management-tab {
+    border-color: var(--glass-line);
+    background: rgba(255, 255, 255, 0.05);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, translate 0.25s ease;
+}
+
+.ag .management-tab:hover {
+    translate: 0 -2px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.ag .management-tab.active {
+    border-color: rgba(34, 211, 238, 0.6);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(255, 57, 69, 0.12));
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.ag .management-section {
+    transform-origin: 50% 0;
+    animation: ag-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------- Stat cards: 3D tilt ---------- */
+
+.ag .stat {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
+    border-color: var(--glass-line);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.2s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+    animation: ag-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+.ag .stat:hover {
+    border-color: rgba(34, 211, 238, 0.55);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5), 0 0 28px rgba(34, 211, 238, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.ag .stat::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(220px circle at var(--mx) var(--my), rgba(34, 211, 238, 0.2), transparent 60%);
+    transition: opacity 0.3s ease;
+}
+
+.ag .stat:hover::before { opacity: 1; }
+
+.ag .stat h2 {
+    color: var(--signal-soft);
+    font-family: 'Orbitron', 'Poppins', sans-serif;
+    text-shadow: 0 0 22px rgba(34, 211, 238, 0.4);
+}
+
+/* ---------- Tables ---------- */
+
+.ag .table-wrapper {
+    border-color: var(--glass-line);
+    background: rgba(6, 6, 8, 0.5);
+}
+
+.ag th {
+    background: rgba(24, 12, 16, 0.96);
+    color: var(--signal-soft);
+}
+
+.ag tbody tr { transition: background 0.2s ease; }
+.ag tbody tr:hover { background: rgba(34, 211, 238, 0.06); }
+.ag tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--signal); }
+
+.ag .visitor-menu {
+    border-color: var(--glass-line);
+    background: rgba(16, 12, 14, 0.97);
+}
+
+/* ---------- Conversation monitoring ---------- */
+
+.ag :is(.conversation-viewer, .conversation-list, .conversation-chat-panel) {
+    border-color: var(--glass-line);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.ag :is(.conversation-visitor.active, .conversation-visitor-item.active) {
+    border-color: rgba(34, 211, 238, 0.6);
+    background: rgba(34, 211, 238, 0.1);
+}
+
+.ag .conversation-message.assistant {
+    border-color: var(--glass-line);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+/* ---------- Conversation bubbles: fixes overlapping lines ----------
+   The page's older "compact bubbles" rules set line-height: 0.5 / 0.9 with
+   !important, which makes multi-line replies print on top of each other. */
+
+.ag #conversationMessages {
+    overflow-y: auto !important;
+    gap: 12px !important;
+    padding: 16px !important;
+    background: rgba(6, 6, 8, 0.6);
+}
+
+.ag #conversationMessages .conversation-message {
+    flex: 0 0 auto !important;      /* never shrink: the chat box scrolls instead */
+    height: auto !important;
+    min-height: auto !important;
+    max-width: min(78%, 640px) !important;
+    margin: 0 !important;
+    padding: 10px 14px !important;
+    border-radius: 14px;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    letter-spacing: 0 !important;
+    text-align: left !important;
+    white-space: normal !important;
+}
+
+.ag #conversationMessages .message-content,
+.ag #conversationMessages .conversation-message > div {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    letter-spacing: 0 !important;
+    text-align: left !important;
+    white-space: pre-wrap !important;
+}
+
+.ag #conversationMessages .message-role {
+    margin: 0 0 4px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.8px;
+    color: var(--signal-soft);
+}
+
+.ag #conversationMessages .conversation-message.user .message-role { color: #ff858a; }
+
+.ag #conversationMessages .conversation-message-time {
+    margin-top: 6px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    text-align: right;
+    opacity: 0.7;
+}
+
+.ag #conversationMessages .conversation-message.user {
+    border-color: rgba(255, 59, 67, 0.35);
+    background: linear-gradient(145deg, rgba(150, 10, 20, 0.45), rgba(90, 8, 14, 0.35));
+}
+
+/* ---------- Small screens and accessibility ---------- */
+
+@media (max-width: 700px) {
+    .ag .dashboard-live-clock { margin-top: 8px; }
+    .ag .stat,
+    .ag #loginPanel { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ag *,
+    .ag *::before,
+    .ag *::after,
+    .ag::before,
+    .ag::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

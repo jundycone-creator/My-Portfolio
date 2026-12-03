@@ -1,0 +1,257 @@
+/* =========================================================
+   PORTFOLIO CHATBOT - glass window, radar button, cyan accents
+   Load AFTER pf-glass.css. Scoped to <body class="pf">.
+   Your robot face, expressions and chat logic are untouched.
+========================================================= */
+
+@keyframes pf-spin { to { rotate: 360deg; } }
+
+@keyframes pf-ping {
+    from { opacity: 0.55; scale: 0.9; }
+    to { opacity: 0; scale: 1.55; }
+}
+
+@keyframes pf-bubble {
+    from { opacity: 0; transform: perspective(600px) translateY(12px) rotateX(-12deg) scale(0.96); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ---------- Floating robot button: a radar ring and a rotating trace ---------- */
+
+.pf .chatbot-toggle {
+    position: relative;
+    border-color: rgba(255, 255, 255, 0.22);
+    background: linear-gradient(145deg, rgba(60, 8, 12, 0.85), rgba(14, 8, 10, 0.9));
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.55),
+        0 0 28px rgba(255, 57, 69, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.pf .chatbot-toggle::before,
+.pf .chatbot-toggle::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.pf .chatbot-toggle::before {
+    inset: -8px;
+    border: 2px dashed rgba(34, 211, 238, 0.55);
+    animation: pf-spin 14s linear infinite;
+}
+
+.pf .chatbot-toggle::after {
+    inset: -2px;
+    border: 1px solid rgba(34, 211, 238, 0.7);
+    animation: pf-ping 2.8s ease-out infinite;
+}
+
+.pf .chatbot-toggle:hover {
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.6),
+        0 0 34px rgba(34, 211, 238, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Greeting bubble ---------- */
+
+.pf .chatbot-greeting {
+    border: 1px solid var(--glass-line);
+    background: rgba(12, 8, 10, 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.pf .chatbot-greeting::after {
+    border-color: var(--glass-line);
+    background: rgba(12, 8, 10, 0.92);
+}
+
+/* ---------- Window ---------- */
+
+.pf .chatbot-window {
+    border-color: var(--glass-line);
+    border-radius: 22px;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)),
+        rgba(10, 7, 9, 0.84);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(255, 57, 69, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transform-origin: bottom right;
+    transform: perspective(900px) translateY(24px) scale(0.94) rotateX(10deg);
+    transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pf .chatbot-window.active {
+    transform: perspective(900px) translateY(0) scale(1) rotateX(0deg);
+}
+
+@media (min-width: 601px) {
+    .pf .chatbot-window {
+        width: 380px;
+        height: 560px;
+    }
+}
+
+/* A data pulse runs along the top edge, like the page panels */
+.pf .chatbot-window::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    z-index: 3;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 0, var(--signal) 20%, transparent 40%);
+    background-size: 250% 100%;
+    animation: pf-trace 3.2s linear infinite;
+}
+
+/* ---------- Header ---------- */
+
+.pf .chatbot-header {
+    border-bottom: 1px solid var(--glass-line);
+    background: linear-gradient(120deg, rgba(168, 0, 11, 0.55), rgba(40, 6, 10, 0.6) 60%, rgba(10, 8, 10, 0.45));
+    box-shadow: none;
+}
+
+.pf .chatbot-title > i {
+    color: var(--signal);
+    filter: drop-shadow(0 0 8px var(--signal-glow));
+}
+
+.pf .chatbot-title h3 {
+    font-family: 'Orbitron', 'Poppins', sans-serif;
+    letter-spacing: 2px;
+}
+
+.pf .chatbot-title span { color: #4ade80; font-family: monospace; }
+
+.pf .chatbot-close {
+    border-color: var(--glass-line);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.pf .chatbot-close:hover { background: rgba(255, 57, 69, 0.75); }
+
+/* ---------- Messages: a faint circuit grid behind glass bubbles ---------- */
+
+.pf .chatbot-messages {
+    gap: 12px;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-attachment: local;
+}
+
+.pf .chatbot-messages::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.45); }
+
+.pf :is(.bot-message, .user-message) {
+    max-width: 88%;
+    padding: 11px 14px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.65;
+    animation: pf-bubble 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.pf .bot-message {
+    color: #f2f2f2;
+    text-align: left;
+    border: 1px solid var(--glass-line);
+    border-left: 3px solid var(--signal);
+    border-bottom-left-radius: 5px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.pf .user-message {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-right: 3px solid #ff8a92;
+    border-bottom-right-radius: 5px;
+    background: linear-gradient(135deg, rgba(255, 57, 69, 0.6), rgba(130, 0, 12, 0.78));
+    box-shadow: 0 6px 20px rgba(120, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.pf .chat-message-timestamp {
+    color: rgba(255, 255, 255, 0.4);
+    font-family: monospace;
+    letter-spacing: 0.5px;
+}
+
+.pf .typing-indicator {
+    border: 1px solid var(--glass-line);
+    border-left: 3px solid var(--signal);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+}
+
+.pf .typing-indicator span {
+    background: var(--signal);
+    box-shadow: 0 0 8px var(--signal-glow);
+}
+
+/* ---------- Quick questions: cyan chips ---------- */
+
+.pf .chatbot-quick-questions {
+    border-top: 1px solid var(--glass-line);
+    background: rgba(8, 6, 8, 0.7);
+}
+
+.pf .chatbot-quick-questions button:not(.close-quick-questions) {
+    border-color: rgba(34, 211, 238, 0.4);
+    background: rgba(34, 211, 238, 0.07);
+    color: #67e8f9;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.pf .chatbot-quick-questions button:not(.close-quick-questions):hover {
+    border-color: var(--signal);
+    background: rgba(34, 211, 238, 0.25);
+    color: #fff;
+    box-shadow: 0 0 16px var(--signal-glow);
+}
+
+/* ---------- Input ---------- */
+
+.pf .chatbot-input-area {
+    border-top: 1px solid var(--glass-line);
+    background: rgba(8, 6, 8, 0.78);
+}
+
+.pf .chatbot-input-area input {
+    border-color: var(--glass-line);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.pf .chatbot-input-area input:focus {
+    border-color: var(--signal);
+    box-shadow: 0 0 14px var(--signal-glow);
+}
+
+.pf .chatbot-input-area button {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.65), rgba(8, 145, 178, 0.9));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 16px var(--signal-glow);
+}
+
+.pf .chatbot-input-area button:hover {
+    background: linear-gradient(135deg, #22d3ee, #0891b2);
+}
+
+/* ---------- Blocked screen ---------- */
+
+.pf .blocked-access-screen {
+    background: linear-gradient(145deg, rgba(60, 6, 10, 0.6), rgba(10, 6, 8, 0.94));
+}
