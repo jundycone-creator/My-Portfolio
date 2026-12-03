@@ -1,0 +1,611 @@
+/* =========================================================
+   PORTFOLIO - glass + 3D layer
+   Load AFTER Mydesign.css. Scoped to <body class="pf">.
+   Want a different color? Change only the 4 variables below.
+========================================================= */
+
+.pf {
+    --accent: #ff3945;
+    --accent-deep: #a8000b;
+    --accent-glow: rgba(255, 57, 69, 0.45);
+    --orb-core: #ff5a64;
+    --glass-line: rgba(255, 255, 255, 0.14);
+    --glass-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+
+    background:
+        radial-gradient(60% 45% at 85% 0%, rgba(255, 57, 69, 0.16), transparent 70%),
+        radial-gradient(50% 50% at 0% 100%, rgba(120, 0, 16, 0.3), transparent 70%),
+        linear-gradient(135deg, #050505 0%, #000 45%, #150204 100%);
+    background-attachment: fixed;
+}
+
+html { scroll-padding-top: 100px; }
+
+@keyframes pf-drift {
+    0%, 100% { translate: 0 0; scale: 1; }
+    50% { translate: 36px -46px; scale: 1.08; }
+}
+
+@keyframes pf-in {
+    from { opacity: 0; translate: 0 36px; scale: 0.96; }
+}
+
+@keyframes pf-rise {
+    from { opacity: 0; translate: 0 24px; }
+}
+
+@keyframes pf-float {
+    50% { translate: 0 -14px; }
+}
+
+/* ---------- Floating background orbs ---------- */
+
+.pf::before,
+.pf::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.pf::before {
+    top: -140px;
+    right: -120px;
+    width: 460px;
+    height: 460px;
+    opacity: 0.26;
+    background: radial-gradient(circle at 30% 28%, var(--orb-core), var(--accent-deep) 55%, #1a0206);
+    animation: pf-drift 20s ease-in-out infinite;
+}
+
+.pf::after {
+    bottom: -160px;
+    left: -140px;
+    width: 400px;
+    height: 400px;
+    opacity: 0.18;
+    background: radial-gradient(circle at 35% 30%, #ff8a5c, #7a0010 55%, #1a0206);
+    animation: pf-drift 26s ease-in-out infinite reverse;
+}
+
+/* ---------- Floating glass header ---------- */
+
+.pf .header {
+    position: sticky;
+    top: 12px;
+    z-index: 1000;
+    padding: 12px 22px;
+    border: 1px solid var(--glass-line);
+    border-radius: 18px;
+    background: rgba(12, 8, 10, 0.42);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: background 0.3s ease;
+}
+
+.pf .header.is-scrolled { background: rgba(12, 8, 10, 0.72); }
+
+.pf .logo span { color: var(--accent); text-shadow: 0 0 16px var(--accent-glow); }
+
+.pf .navbar button {
+    white-space: nowrap;
+    border-radius: 999px;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pf .navbar button:hover {
+    color: #fff;
+    border-color: var(--glass-line);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.pf .navbar button.is-current {
+    color: #fff;
+    border-color: rgba(255, 57, 69, 0.5);
+    background: rgba(255, 57, 69, 0.14);
+    box-shadow: 0 0 18px rgba(255, 57, 69, 0.22);
+}
+
+.pf .menu-toggle {
+    border: 1px solid var(--glass-line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.pf .search-container {
+    border-color: var(--glass-line);
+    background: rgba(255, 255, 255, 0.07);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.pf .search-container:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.pf .search-container button { color: var(--accent); }
+
+.pf .search-results {
+    border-color: var(--glass-line);
+    background: rgba(14, 8, 10, 0.96);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+    .pf .navbar {
+        border-color: var(--glass-line);
+        border-radius: 16px;
+        background: rgba(14, 8, 10, 0.94);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+}
+
+@media (max-width: 1180px) and (min-width: 601px) {
+    .pf .navbar { gap: 4px; }
+    .pf .navbar button { padding: 8px 11px; font-size: 14px; }
+}
+
+/* ---------- Hero ---------- */
+
+.pf .home {
+    position: relative;
+    isolation: isolate;
+    perspective: 1200px;
+}
+
+.pf .home::before,
+.pf .home::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate3d(calc(var(--px, 0) * 30px), calc(var(--py, 0) * 30px), 0);
+    transition: transform 0.4s ease-out;
+}
+
+.pf .home::before {
+    top: -40px;
+    left: 2%;
+    width: 340px;
+    height: 340px;
+    opacity: 0.32;
+    background: radial-gradient(circle at 30% 28%, var(--orb-core), var(--accent-deep) 55%, #1a0206);
+    animation: pf-drift 16s ease-in-out infinite;
+}
+
+.pf .home::after {
+    right: 4%;
+    bottom: -30px;
+    width: 220px;
+    height: 220px;
+    opacity: 0.26;
+    background: radial-gradient(circle at 35% 30%, #ff8a5c, #7a0010 55%, #1a0206);
+    animation: pf-drift 21s ease-in-out infinite reverse;
+}
+
+.pf .picture-container {
+    --rx: 0deg;
+    --ry: 0deg;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 22px;
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    animation: pf-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both, pf-float 8s ease-in-out 0.9s infinite;
+}
+
+.pf .typing-name {
+    border-right-color: var(--accent);
+    background: linear-gradient(90deg, #fff, #ffb3b8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.pf .intro-subtitle {
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 15px;
+}
+
+.pf .intro > :not(.profile-details) {
+    animation: pf-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(0.2s + var(--i, 0) * 0.12s);
+}
+
+.pf .intro > :nth-child(2) { --i: 1; }
+.pf .intro > :nth-child(4) { --i: 3; }
+
+/* ---------- Transparent glass buttons ---------- */
+
+.pf .home-btn,
+.pf .resume-btn {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.pf .contact-btn {
+    background: linear-gradient(135deg, rgba(255, 57, 69, 0.55), rgba(168, 0, 11, 0.75));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 26px rgba(168, 0, 11, 0.4);
+}
+
+.pf .resume-btn {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.pf .resume-btn:hover {
+    background: rgba(255, 57, 69, 0.55);
+    box-shadow: 0 0 22px var(--accent-glow);
+}
+
+.pf :is(.home-btn, .resume-btn)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+    translate: -120% 0;
+    transition: translate 0.65s ease;
+}
+
+.pf :is(.home-btn, .resume-btn):hover::after { translate: 120% 0; }
+
+/* ---------- Glass sections ---------- */
+
+.pf .content-section {
+    margin-bottom: 70px;
+    padding: 48px 28px;
+    border: 1px solid var(--glass-line);
+    border-radius: 26px;
+    background: linear-gradient(145deg, rgba(12, 8, 10, 0.58), rgba(12, 8, 10, 0.38));
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.pf .content-section h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    margin: 14px auto 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.pf .experience { background: transparent; }
+.pf .section-subtitle { letter-spacing: 3px; color: rgba(255, 255, 255, 0.6); }
+
+/* Underline for the (left-aligned) Work Experience title */
+.pf .section-title::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    margin: 14px 0 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--signal, #22d3ee), transparent);
+    box-shadow: 0 0 14px var(--accent-glow);
+}
+
+/* ---------- Cards: glass + tilt ---------- */
+
+.pf :is(.skill-card, .category-btn, .hobby-card, .contact-item) {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    border: 1px solid var(--glass-line);
+    background: var(--glass-fill);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.pf :is(.skill-card, .category-btn, .hobby-card, .contact-item):is(:hover, .active) {
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(14px);
+    border-color: rgba(255, 57, 69, 0.6);
+    background: linear-gradient(145deg, rgba(255, 57, 69, 0.14), rgba(255, 255, 255, 0.03));
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 57, 69, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Light that follows the pointer across a card */
+.pf :is(.skill-card, .category-btn, .hobby-card, .contact-item)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(240px circle at var(--mx) var(--my), rgba(255, 90, 100, 0.22), transparent 60%);
+    transition: opacity 0.3s ease;
+}
+
+.pf :is(.skill-card, .category-btn, .hobby-card, .contact-item):hover::before { opacity: 1; }
+
+.pf .skill-card > i,
+.pf .category-btn > i,
+.pf .hobby-card > i,
+.pf .contact-item > i {
+    color: var(--accent);
+    filter: drop-shadow(0 0 12px var(--accent-glow));
+    transform: translateZ(34px);
+}
+
+.pf .skill-card h3,
+.pf .hobby-card h3 { transform: translateZ(18px); }
+
+.pf .skill-details,
+.pf .work-card {
+    border-color: var(--glass-line);
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+/* Experience: glass rows with a glowing accent edge */
+.pf .experience-item {
+    border: 1px solid var(--glass-line);
+    border-left: 3px solid var(--accent);
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: translate 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pf .experience-item:hover {
+    translate: 0 -4px;
+    border-color: rgba(255, 57, 69, 0.55);
+    border-left-color: var(--accent);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 57, 69, 0.18);
+}
+
+.pf .experience-type { color: var(--accent); }
+
+/* ---------- Chatbot + footer ---------- */
+
+.pf .chatbot-window {
+    border-color: var(--glass-line);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 57, 69, 0.15);
+}
+
+.pf .chatbot-toggle { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 30px var(--accent-glow); }
+
+.pf .footer { border-top-color: var(--glass-line); }
+
+/* ---------- Scroll reveal (script adds these classes) ---------- */
+
+.js .pf-reveal {
+    opacity: 0;
+    translate: var(--tx, 0px) var(--ty, 40px);
+    scale: 0.97;
+}
+
+.js .pf-reveal.in {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transition:
+        opacity 0.8s ease,
+        translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+        scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* =========================================================
+   ELECTRONICS THEME: black + red + electric cyan (data signal)
+   Red = brand / power.  Cyan = data / interactive.
+========================================================= */
+
+.pf {
+    --signal: #22d3ee;
+    --signal-glow: rgba(34, 211, 238, 0.45);
+    --copper: 184, 115, 51;
+}
+
+#pcbCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Buttons and interactive states use the new cyan */
+.pf .contact-btn {
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.5), rgba(8, 145, 178, 0.75));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 26px rgba(8, 145, 178, 0.4);
+}
+
+.pf .resume-btn:hover {
+    background: rgba(34, 211, 238, 0.5);
+    box-shadow: 0 0 22px var(--signal-glow);
+}
+
+.pf .navbar button.is-current {
+    border-color: rgba(34, 211, 238, 0.5);
+    background: rgba(34, 211, 238, 0.12);
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+}
+
+.pf .search-container:focus-within {
+    border-color: var(--signal);
+    box-shadow: 0 0 14px var(--signal-glow);
+}
+
+.pf .search-container button { color: var(--signal); }
+
+.pf .content-section h2::after {
+    background: linear-gradient(90deg, transparent, var(--accent), var(--signal), transparent);
+}
+
+.pf :is(.skill-card, .category-btn, .hobby-card, .contact-item):is(:hover, .active) {
+    border-color: rgba(34, 211, 238, 0.6);
+    background: linear-gradient(145deg, rgba(34, 211, 238, 0.14), rgba(255, 255, 255, 0.03));
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(34, 211, 238, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.pf :is(.skill-card, .category-btn, .hobby-card, .contact-item)::before {
+    background: radial-gradient(240px circle at var(--mx) var(--my), rgba(34, 211, 238, 0.2), transparent 60%);
+}
+
+.pf .skill-card > i,
+.pf .category-btn > i,
+.pf .hobby-card > i,
+.pf .contact-item > i {
+    color: var(--signal);
+    filter: drop-shadow(0 0 12px var(--signal-glow));
+}
+
+/* Panels look like boards: a data pulse runs along the top edge, with a status LED */
+.pf .content-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.pf .content-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 0, var(--signal) 20%, transparent 40%);
+    background-size: 250% 100%;
+    opacity: 0.85;
+    animation: pf-trace 3.2s linear infinite;
+}
+
+.pf .content-section::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: var(--signal);
+    box-shadow: 0 0 10px var(--signal-glow);
+    animation: pf-led 2.4s ease-in-out infinite;
+}
+
+@keyframes pf-trace {
+    from { background-position: 150% 0; }
+    to { background-position: -100% 0; }
+}
+
+@keyframes pf-led {
+    50% { opacity: 0.25; }
+}
+
+/* Scroll progress rail: a copper trace with one node per scene */
+.pf-rail {
+    position: fixed;
+    top: 50%;
+    right: 14px;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 14px 8px;
+    translate: 0 -50%;
+    pointer-events: none;
+}
+
+.pf-rail::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    translate: -50% 0;
+    background: linear-gradient(180deg, transparent, rgba(var(--copper), 0.55), transparent);
+}
+
+.pf-node {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+}
+
+.pf-node i {
+    width: 10px;
+    height: 10px;
+    border: 2px solid rgba(var(--copper), 0.75);
+    border-radius: 50%;
+    background: #0a0507;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pf-node b {
+    position: absolute;
+    right: 24px;
+    font: 600 10px/1 monospace;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    color: var(--signal);
+    opacity: 0;
+    translate: 8px 0;
+    transition: opacity 0.3s ease, translate 0.3s ease;
+}
+
+.pf-node.on i {
+    border-color: var(--signal);
+    background: var(--signal);
+    box-shadow: 0 0 14px var(--signal-glow);
+}
+
+.pf-node.on b {
+    opacity: 0.9;
+    translate: 0 0;
+}
+
+.pf-rail-pulse {
+    position: absolute;
+    top: calc(var(--p, 0) * 100%);
+    left: 50%;
+    width: 6px;
+    height: 28px;
+    border-radius: 6px;
+    translate: -50% -50%;
+    background: linear-gradient(180deg, transparent, var(--signal));
+    box-shadow: 0 0 14px var(--signal-glow);
+}
+
+@media (max-width: 900px) {
+    .pf-rail { display: none; }
+}
+
+/* ---------- Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .pf *,
+    .pf *::before,
+    .pf *::after,
+    .pf::before,
+    .pf::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js .pf-reveal { opacity: 1; translate: none; scale: 1; }
+}
