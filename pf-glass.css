@@ -19,7 +19,12 @@
     background-attachment: fixed;
 }
 
-html { scroll-padding-top: 100px; }
+html {
+    scroll-padding-top: 100px;
+    overflow-x: clip;          /* slide-ins and drifting orbs must never widen the page */
+}
+
+.pf { overflow-x: clip; }
 
 @keyframes pf-drift {
     0%, 100% { translate: 0 0; scale: 1; }
@@ -199,6 +204,8 @@ html { scroll-padding-top: 100px; }
 }
 
 .pf .typing-name {
+    min-height: 1.25em;        /* reserves the line even while the text is empty */
+    vertical-align: top;
     border-right-color: var(--accent);
     background: linear-gradient(90deg, #fff, #ffb3b8);
     -webkit-background-clip: text;
